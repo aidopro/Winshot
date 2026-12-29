@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Winshot.Program</StartupObject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Winshot.ico')">Winshot.ico</ApplicationIcon>
+    <AssemblyName>Winshot</AssemblyName>
+    <Version>1.8.0</Version>
+    <PlatformTarget>x64</PlatformTarget>
+    <Product>Winshot</Product>
+    <Company>Winshot</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="support/**/*.cs" />
+    <None Update="u2netp.onnx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\u2netp.onnx" Link="u2netp.onnx" Condition="!Exists('u2netp.onnx') AND Exists('..\u2netp.onnx')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Winshot.ico" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Examples\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Examples\*" Link="Examples\%(Filename)%(Extension)" Condition="!Exists('Examples') AND Exists('..\Examples')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

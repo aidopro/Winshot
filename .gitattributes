@@ -1,0 +1,6 @@
+* -text
+*.ico binary
+*.png binary
+*.mp4 binary
+*.onnx binary
+*.winptr binary

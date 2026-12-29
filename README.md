@@ -1,2 +1,260 @@
-# Winshot
-Windows용 화면 캡처·녹화 및 영상 편집기. 실시간 개인정보 모자이크, 클릭 자동 줌, OBS 방송 출력, OCR을 지원합니다. C# · .NET 8 · WPF
+# Winshot 1.8.0
+
+**Windows용 화면 캡처 · 녹화 · 영상 편집기**
+
+설명 영상을 녹화하면 클릭한 위치를 따라 화면이 확대됩니다. 녹화와 OBS 송출 중에는 스크롤하는 문서에서 인식한 번호만 모자이크할 수 있습니다. 녹화 후에는 스튜디오에서 줌 구간과 배경, 자막, 웹캠 위치를 조정합니다. 편집과 문자 인식은 PC에서 처리합니다.
+
+**[Windows x64 실행 패키지](https://github.com/aidopro/Winshot/releases/tag/v1.8.0)** · [실시간 모자이크 예시](Examples/Winshot-LiveMosaic-1.8.mp4) · [클릭 줌 예시](Examples/Winshot-LiveZoom-1.5.mp4) · [사용 안내](사용안내.txt) · [기능 비교](기능비교.md)
+
+![Winshot Studio의 자동 줌 편집과 타임라인](docs/studio-zoom.png)
+
+## 처음 실행하기
+
+1. Windows 11 x64에 [.NET 8 Desktop Runtime x64](https://dotnet.microsoft.com/ko-kr/download/dotnet/8.0)를 설치합니다.
+2. 릴리스의 **Assets**에서 `Winshot-1.8.0-win-x64.zip`을 받아 압축을 모두 풀고 `Winshot.exe`를 실행합니다.
+3. 녹화와 영상 편집에는 [FFmpeg](https://ffmpeg.org/download.html)가 필요합니다. `ffmpeg.exe`와 `ffprobe.exe`가 있는 폴더를 PATH에 추가한 뒤 Winshot을 다시 시작합니다.
+4. 첫 화면에서 **연습하기**를 누르면 여수 일정표 예제로 줌과 구간 편집을 시험할 수 있습니다.
+
+> [!IMPORTANT]
+> 자동 모자이크는 인식하지 못한 정보를 놓칠 수 있습니다. 실제 방송 전에 예시 화면으로 시험 녹화하고 OBS에 원본 화면이 함께 노출되지 않는지 확인하세요.
+
+## 스크롤하는 화면에서 번호만 모자이크하기
+
+녹화 설정의 **실시간 자동 모자이크**를 켜세요. **녹화 + OBS**와 **OBS만**은 처음 선택할 때 자동으로 켜집니다. 직접 켜거나 끈 선택은 현재 녹화 설정 창에서 우선합니다. 녹화만 할 때는 필요할 때 켤 수 있습니다.
+
+1. **항목 설정 → 번호만**을 누르면 전화번호, 주민등록번호, 운전면허번호, 계좌번호, 카드번호가 선택됩니다. 일반 날짜와 항목명은 남기고 인식한 번호와 안쪽 구분 기호를 가립니다. 이름, 주소, 이메일, 여권번호, 발급일·일련번호와 얼굴은 직접 선택하세요.
+2. 모자이크 크기는 기본 14 px이며 8~32 px로 바꿀 수 있습니다. **적용**을 누르면 실시간 모자이크가 켜집니다. 녹화를 시작하면 인식한 모자이크 수가 표시됩니다.
+3. OBS에서는 Winshot의 미디어 소스만 사용하세요. 원본 디스플레이 또는 창 캡처를 함께 켜면 가리지 않은 원본이 그대로 보일 수 있습니다. 실제 방송 전에 미리보기와 시험 녹화를 확인하세요.
+4. 새 문서나 화면을 읽을 때는 마지막으로 검사한 화면이 잠깐 유지됩니다. 시작할 때와 문자 인식 오류가 났을 때는 준비 화면이 나옵니다. 오류가 지속되면 녹화를 중지하고 Windows의 문자 인식 언어를 확인하세요.
+
+| 녹화 설정 | 항목 선택 |
+| --- | --- |
+| ![실시간 추적](docs/broadcast.png) | ![번호만 모자이크](docs/mosaic-settings.png) |
+
+Windows 문자 인식으로 이 PC에서 처리합니다. 검사한 숫자가 위아래로 이동하면 같은 글자 모양과 화면 행을 대조하여 해당 위치에 모자이크를 옮깁니다. 새 글자가 나타나거나 화면 구성이 바뀌면 다음 검사 결과를 기다립니다. 검사 대기열에 여러 장면을 쌓지 않습니다. 화면이 빠르게 바뀌면 영상이 끊겨 보이거나 소리와 시점이 잠시 어긋날 수 있습니다. 녹화 영역을 필요한 창으로 좁히면 처리량을 줄일 수 있습니다.
+
+실시간 가림은 화면을 확대하기 전에 적용합니다. 포인터, 별도 웹캠, 키 표시, 음성에는 적용되지 않습니다. 작거나 흐린 숫자, 화면 가장자리와 잘린 줄, 빠르게 바뀌는 내용은 인식이 누락될 수 있습니다. 민감한 화면을 전환하기 전에는 **화면 가림**으로 영상 전체를 가리고, 녹화본은 공유 전에 확인하세요.
+
+![전화번호만 모자이크한 가상 화면](docs/tracked-phone.png)
+
+실제 저장한 무음 예제는 Examples/Winshot-LiveMosaic-1.8.mp4입니다.
+
+## 사진과 신분증
+
+사진 편집기에서 **Ctrl + M** 또는 **Ctrl + B**를 누르세요. 처음에는 **번호만**과 **모자이크**가 선택됩니다. 가림 방식에서 직접 선택하면 검은색 덮기나 흐림도 가능합니다. **찾아서 가리기**를 누른 후 S로 위치와 크기를 조절하고 빠진 곳은 B로 보완하세요.
+
+신분증은 서식으로 번호를 찾을 범위를 좁힙니다. 번호 줄 전체를 미리 가리지 않습니다. 인식이 잘 안 되면 카드 앞면이 수평으로 꽉 차게 영역을 잡고 **운전면허증** 또는 **주민등록증**을 지정하세요. 글자 모양을 확인할 수 없을 때는 빈칸이 그대로 남을 수 있습니다. 숫자 양 끝과 주변 항목을 확인하세요.
+
+![가상 문서에서 번호만 선택한 결과](docs/identity-comparison.png)
+
+## 표시 언어 선택
+
+첫 화면 오른쪽 위 **지구본 → 표시 언어** 또는 **설정 → 표시 언어**에서 바꿉니다. 기본값은 **Windows 설정 따르기**입니다. 수동 선택은 바로 적용되고 다음 실행에도 유지됩니다. Windows 표시 언어를 변경한 경우 트레이에서 종료 후 다시 여세요. 지원하지 않는 언어는 영어로 표시합니다.
+
+| 언어 메뉴 | Windows 표시 언어가 다음에 해당할 때 |
+| --- | --- |
+| 한국어 | 한국어 |
+| English | 영어 및 지원하지 않는 언어 |
+| 日本語 | 일본어 |
+| 简体中文 | 중국어 간체, 중국 본토, 싱가포르 |
+| 繁體中文 | 중국어 번체, 대만, 홍콩, 마카오 |
+
+![언어 선택 메뉴](docs/languages.png)
+
+![영어로 표시한 Winshot](docs/launcher-en.png)
+
+화면 캡처, 녹화, 방송, 개인정보 가리기와 스튜디오 메뉴에 적용됩니다. OCR·음성 인식·번역할 언어는 별도입니다. 프로젝트 이름, 입력한 자막, 원본 영상과 예제 콘텐츠는 그대로 둡니다. Windows 공용 대화상자와 외부 도구의 진단은 각 시스템의 언어로 표시될 수 있습니다.
+
+기존 설정 파일은 새 표시 언어 값이 없어도 읽을 수 있습니다. 설정 위치는 %LOCALAPPDATA%\Winshot\settings.json입니다. DisplayLanguage에는 system, ko, en, ja, zh-Hans, zh-Hant 중 하나를 저장합니다. Language는 기존 문자 인식 설정입니다. 앱 언어 전환은 네트워크를 사용하지 않습니다.
+
+## 클릭한 지점을 녹화와 방송에서 함께 확대하기
+
+1. **화면 녹화**에서 보여 줄 영역을 고른 뒤 **클릭 자동 줌**을 켜세요. 트레이의 **실시간 클릭 줌 · OBS 설정**으로 열어도 됩니다. 클릭하면 출력 영상만 확대되고 지정한 시간이 지나면 원래 크기로 돌아옵니다. 연달아 클릭하면 확대 상태에서 다음 위치로 이동합니다. 작업 화면 배율은 그대로입니다.
+2. 처음에는 **2배 · 1.3초 · 보통**으로 시작해 보세요. 배율은 1.5~3배, 유지 시간은 0.7~3초, 전환은 3단계입니다. 일반 녹화에서 실시간 줌은 기본으로 꺼져 있습니다. 성능이 부족하면 영역을 줄이고 30fps 또는 15fps를 사용하세요.
+3. **영상 출력**에서 **녹화만**, **녹화 + OBS**, **OBS만 · 파일 없음** 중 하나를 고르세요. OBS 출력은 MP4 설정에서 선택할 수 있습니다. 방송 전용은 녹화 파일과 .winptr를 생성하지 않습니다. 동시 녹화는 H.264 영상을 한 번 인코딩해서 두 곳으로 보냅니다.
+4. **OBS 입력 주소 복사**를 누르고 OBS에서 **소스 추가 → 미디어 소스 → 로컬 파일 해제 → 입력**에 붙여 넣으세요. 입력 형식이 필요하면 mpegts를 사용하세요. 이 PC의 127.0.0.1로 영상만 보냅니다. 기본 포트는 48762입니다. 변경하면 주소를 다시 복사하세요. 소리는 OBS에서 설정합니다. 동시 녹화의 PC 소리·마이크 선택은 로컬 녹화 파일에만 적용됩니다.
+5. **OBS에서 원본 디스플레이·윈도우 캡처를 꺼 주세요.** Winshot을 시작한 뒤 OBS 미리보기에서 클릭 줌과 가림이 보이는지 확인하고 외부 방송을 시작하세요. 원본 화면 소스에는 줌과 가림이 적용되지 않습니다. 일시 정지는 영상 전달도 멈춥니다. 방송 중 민감한 화면으로 전환할 때는 먼저 **화면 가림**을 누르고 OBS에 검은 화면이 나온 뒤 전환하세요. 소리는 계속됩니다.
+
+![방송과 동시 녹화 설정](docs/broadcast.png)
+
+**실시간 줌과 라이브 포인터는 녹화 영상에 남습니다.** 녹화 후 확대 시각과 배율을 수정하려면 실시간 줌을 끄고 **포인터 분리 · 자동 줌**을 사용하세요. 실시간 줌이 적용된 녹화에 **클릭 기록 · 구간 표시**를 켜면 구간과 클릭을 보존하며 스튜디오가 줌을 중복 생성하지 않습니다. Examples의 Winshot-LiveZoom-1.5.mp4에 합성한 클릭 3회와 2배 줌이 담겨 있습니다.
+
+## 항상 같은 위치를 가릴 때
+
+**고정 모자이크**에서 고정할 위치를 드래그하거나 **선택한 정보 찾기**를 사용합니다. 누르면 지워지고, **적용**을 누르면 현재 위치에 모자이크가 고정됩니다. 실시간 모자이크와 함께 쓸 수 있습니다. 고정 영역은 클릭 줌에 맞춰 커지지만 스크롤을 따라가지 않으므로 페이지가 움직일 때는 실시간 자동 모자이크를 사용하세요.
+
+![고정 모자이크 미리보기](docs/identity-review.png)
+
+## 녹화 중 표시한 구간을 바로 편집하기
+
+MP4 녹화에서 **마우스 포인터**와 **포인터 분리 · 자동 줌**을 켭니다. 녹화 창의 **구간 시작**과 **구간 끝**을 눌러 필요한 장면을 표시하세요. 정지 후 첫 구간이 선택됩니다. 나머지는 시간 버튼의 **저장한 구간**에서 고릅니다. 일시 정지한 시간은 빠집니다.
+
+![녹화 중 표시 도구](docs/recorder-mark.png)
+
+시간 눈금을 드래그하거나 **I**와 **O**로 범위를 지정하면 원본 길이를 유지하면서 해당 부분만 반복하거나 별도 영상과 SRT로 저장할 수 있습니다. 클릭 표시를 두 번 누르면 앞뒤 2초를 선택합니다. 쉼표와 마침표로 클릭 사이를 이동합니다. **R**은 반복, **Shift + Space**는 한 번 재생, **Alt + X**는 선택 해제입니다. 구간 이름과 시간은 프로젝트에 저장됩니다. 위치는 편집 시간 기준이므로 클립을 옮기거나 재생 속도를 바꾸면 구간을 확인하세요.
+
+![선택 범위와 반복 재생](docs/studio-range.png)
+
+![여러 구간 저장과 선택 범위 작업](docs/studio-sections.png)
+
+## 방송과 발표용 포인터
+
+첫 화면 또는 트레이에서 **라이브 포인터**를 켭니다. 클릭만 표시하거나 강조 원과 잔상을 사용할 수 있습니다. 네 가지 색, 30fps·60fps 목표 갱신 속도가 있습니다. 별도 녹화를 시작하지 않으면 화면과 위치 기록을 저장하지 않습니다.
+
+포인터만 표시하려면 녹화 설정에서 **라이브 포인터**를 켜고 **클릭 자동 줌**을 끕니다. 발표용 강조 원과 클릭 효과는 데스크톱에서도 보입니다. 녹화 중 키스트로크는 제어 창에서 확인하며 키 자막은 스튜디오에서 내보낼 때 적용합니다.
+
+## 7.6초 예제로 시작하기
+
+첫 화면에서 **자동 줌 체험**을 누르고 재생하세요. 여수 일정표에서 세 번 클릭한 위치를 따라 화면이 확대·이동·축소됩니다. 파란색 구간을 누르면 배율과 시간을 직접 변경할 수 있습니다. 연습용 여행 앱 화면, 포인터 경로와 키 표시는 합성 데이터이며 한국어 안내 음성은 Windows 음성 합성으로 만들었습니다. 실제 녹화는 첫 화면에서 **화면 녹화**를 선택하세요.
+
+| 작업 | 사용하는 방법 |
+| --- | --- |
+| 영역 캡처 | 원하는 영역을 드래그하고 주석을 추가합니다. F로 고정하거나 Ctrl + T로 문자를 추출합니다. |
+| 화면 녹화 | MP4에서 마우스 포인터와 포인터 분리를 켜고 녹화합니다. 선택한 영역의 위치 기록은 같은 폴더의 .winptr 파일로 저장됩니다. |
+| 자동 줌 | 포인터를 분리한 MP4를 열면 클릭 주변에 줌 구간이 생깁니다. 자동 줌 버튼으로 다시 분석할 수 있습니다. 연속되는 클릭은 한 구간에서 따라갑니다. |
+| 녹화 일시 정지 | MP4에서는 중간에 멈추고 다시 시작해도 됩니다. 저장할 때 정지 구간을 제외하고 화면과 분리 웹캠을 재인코딩 없이 연결합니다. |
+| 모션 | 줌과 이동 속도를 0.25~3배로 설정하고 모션 블러 강도, 노출 시간, 줌인·줌아웃 시간을 조절합니다. |
+| 키스트로크 | 녹화 전 켜면 지정 단축키가 녹화 창과 스튜디오에 표시됩니다. 9개 위치, 크기, 색과 시간 선택, 개별 숨김과 수동 추가가 가능합니다. |
+| 웹캠 | 기본 합성 또는 MP4 분리 녹화를 선택합니다. 별도 트랙은 자르기·배속·정지를 따라가며 원형, 모서리, 크기, 위치, 반전과 줌인 중 축소를 바꿀 수 있습니다. |
+| 시간 자막 | SRT 가져오기, 원본 음성 자동 인식, 문구와 모양 수정, SRT 저장, 영상에 자막 넣기를 지원합니다. |
+| 수동 줌 | 줌 트랙의 빈 곳을 두 번 클릭합니다. 직접 중심을 정하고 배율과 전환 시간을 선택합니다. |
+| 포인터 | 크기, 선명한 화살표·점·원 모양, 기울기, 잔상, 부드러운 움직임, 물결과 스포트라이트를 조절합니다. |
+| 배경 | 이미지·반복 동영상·단색·그라데이션과 여백, 그림자, 모서리, 테두리를 조절합니다. 세로 영상은 9대16을 고릅니다. |
+| 자동 모자이크 | 사진은 Ctrl + M, 영상은 가리기 탭에서 얼굴·개인정보를 선택합니다. 감지된 부분을 모자이크하거나 검게 덮습니다. |
+| 편집과 출력 | 클립 분할과 연결, 속도, 정지, 페이드, 자막, 추가 오디오를 적용합니다. 편집 프로젝트, MP4, GIF와 SRT 자막을 저장할 수 있습니다. |
+
+## Windows에서 사용하기
+
+- Win + Z로 창을 배치하고 Tab을 눌러 설정 패널을 접거나 펼칠 수 있습니다. 작업 표시줄 미리보기에는 1초 전, 재생과 정지, 1초 후 버튼이 있습니다. 내보낼 때는 작업 표시줄에도 진행률이 나옵니다.
+- 탐색기에서 복사한 파일을 Ctrl + V로 붙이거나 스튜디오로 끌어 놓으세요. 영상은 여러 개를 이어 붙일 수 있습니다. 배경 그림, SRT, 소리 파일은 한 번에 하나씩 불러옵니다.
+- 숫자 1~8로 도구 전환, 방향키로 1/30초씩 이동, Ctrl + K로 분할, Ctrl + D로 복제, Ctrl + S로 저장, Ctrl + E로 내보냅니다. Ctrl + 휠은 커서 위치에 따라 미리보기 또는 타임라인을 확대합니다.
+- 영상 손잡이는 클립 길이를, 파란색 막대는 줌의 시점과 길이를 변경합니다. 자석 버튼을 켜면 줌의 양쪽 끝이 주변 클릭과 컷 경계에 맞춰집니다. 파형은 원본 소리 기준입니다.
+- 비정상 종료에 대비해 %LOCALAPPDATA%\Winshot\Recovery에 편집 정보와 원본 경로가 저장됩니다. 시작 화면의 마지막 편집 복구로 다시 열 수 있습니다. 복구본은 정상 종료 시 삭제됩니다.
+
+## 실제 화면
+
+![키스트로크 편집과 소리 파형](docs/studio-keys.png)
+
+![카메라 트랙 조절](docs/studio-camera.png)
+
+![자막 생성과 스타일 변경](docs/studio-captions.png)
+
+![배경과 여백, 모서리 반경 고르기](docs/studio-background.png)
+
+![클릭 효과와 마우스 크기 편집](docs/studio-pointer.png)
+
+![영상에서 인식한 연락처의 모자이크와 수동 보완](docs/studio-mosaic.png)
+
+| 첫 화면 | 화면 녹화 | 사진 자동 모자이크 |
+| --- | --- | --- |
+| ![첫 화면](docs/launcher.png) | ![녹화 설정](docs/recorder.png) | ![사진 가리기](docs/auto-mosaic.png) |
+
+## 원본과 공유용 영상
+
+- 포인터 분리를 사용한 MP4 원본에는 마우스가 찍히지 않습니다. .winptr와 원본을 함께 보관하고 완성된 영상을 내보내세요. 이 파일에는 선택한 영역 안의 포인터, 클릭, Windows가 제공하는 글자 커서의 이동 시각과 위치가 들어갑니다. 키스트로크는 녹화마다 선택하며 기본값은 꺼짐입니다. 켜면 선택 영역과 겹치는 활성 창에서 사용한 지정 조합과 이동 키 24종의 표시 번호와 시각을 추가합니다. 일반 입력 문자는 수집하지 않습니다. 짧은 키 입력은 누락될 수 있습니다. 화면 픽셀이나 자막에는 민감한 내용이 남을 수 있습니다.
+- 기존 영상은 포인터가 이미 화면에 찍혀 있을 수 있습니다. 경로 정보가 없는 영상에서는 수동 줌이나 포인터 탭의 클릭 위치 추가를 이용하세요. GIF에 바로 녹화할 때는 포인터 분리를 사용할 수 없습니다.
+- 별도 웹캠을 선택하면 .camera.mp4 및 .winshot 프로젝트가 생깁니다. 재편집 시 .winshot을 여세요. 자동 모자이크는 원본 화면을 검사하며 분리된 웹캠과 자막은 따로 확인해야 합니다.
+- 개인정보는 Windows OCR과 패턴으로, 얼굴은 Windows 얼굴 감지로 찾습니다. 사람의 신원은 식별하지 않습니다. 작은 글자, 측면 얼굴, 짧게 나타났다 사라지는 정보는 검출되지 않을 수 있습니다. 검사 밀도를 높이고 필요한 구간을 직접 가리세요.
+- 민감한 정보에는 검은색 가림을 권장합니다. 프로젝트 파일과 원본은 보관용입니다. 외부에 공유할 때는 내보낸 파일에서 가림을 확인하세요.
+- 포인터·줌·프레임·모자이크는 미리보기와 내보내기에서 같은 합성기를 사용합니다. 편집 중에는 화면 크기와 PC 성능에 따라 해상도와 프레임 수가 달라집니다. 소리와 자막까지 확인하려면 결과 미리보기를 사용하세요.
+
+## 실행
+
+압축을 모두 풀고 최상위 폴더의 Winshot.exe를 실행합니다. 실행 파일, Winshot.dll, Winshot.runtimeconfig.json, Winshot.ico, u2netp.onnx를 함께 둡니다. Windows 11 x64와 Microsoft .NET 8 Desktop Runtime x64에서 시험했습니다. 첫 화면의 ‘연습하기’를 누르면 실제 화면을 캡처하지 않고 일정표 예제로 편집할 수 있습니다.
+
+## 녹화 및 영상 작업
+
+미리보기는 FFmpeg가 첫 프레임을 전달한 시점부터 재생됩니다. 소리는 Windows의 짧은 PCM 버퍼에서 재생합니다. 출력 장치가 없으면 영상만 재생합니다. 전체 음량과 추가 오디오의 최종 출력은 결과 미리보기로 확인하세요.
+
+Windows SDK의 audioclient.h에 따라 IAudioClient.GetService 호출 위치를 바로잡았습니다. 화면 캡처 장치, 오디오 장치와 출력 파일 오류를 분리했습니다. 기본 경로는 gdigrab입니다. 호환 모드에서는 DPI를 인식하는 WPF 프로세스가 GDI 프레임을 FFmpeg의 표준 입력으로 보내고, 웹캠 사용 시 DirectShow 카메라의 최신 프레임을 합성합니다. 오디오 서비스 검사는 실제 녹음 시작 전에 종료됩니다.
+
+녹화와 영상 편집에는 같은 폴더의 ffmpeg.exe와 ffprobe.exe가 필요합니다. Gyan FFmpeg 9.0.1 full build에서 검사했습니다. FFmpeg 자체는 패키지에 포함하지 않았습니다. DirectShow, gdigrab, libx264, libass, AAC, GIF, quirc 지원과 필터 그래프 파일 인수를 사용합니다. 편집 프로젝트는 JSON으로 로컬 원본 경로와 설정을 저장합니다. 내보내기 중 임시 파일을 사용하며 원본 덮어쓰기를 차단합니다.
+
+## AI 모델
+
+자막은 FFmpeg의 whisper 필터와 다국어 whisper.cpp GGML 모델을 선택적으로 사용합니다. 오디오가 있는 원본에서 한국어, 자동 감지, 영어, 일본어 중 언어를 고르세요. GGML 모델은 배포 ZIP에 포함하지 않았습니다. 처음 사용할 때 모델을 선택하거나 실행 파일 옆 Models 폴더에 ggml-*.bin을 넣습니다. 기존 파일을 활용할 때는 Models\whisper.path.txt에 전체 경로를 한 줄로 적을 수 있습니다. 임시 모델 사본은 한글이 들어간 경로를 지원하기 위해 사용한 뒤 삭제합니다. 자막 모델이 없어도 직접 자막을 입력하거나 SRT를 가져올 수 있습니다.
+
+Windows.AI.MachineLearning의 로컬 세션이 U²-Net 경량 모델을 실행합니다. 입력은 320 × 320 RGB, 출력은 전경 확률 지도입니다. 편집기는 전체 해상도에서 알파를 적용하고 별도 브러시로 수정합니다. 모델 파일은 소스 폴더 또는 그 상위 폴더에서 읽습니다. 패키지에서 따로 프로젝트를 복사할 때 u2netp.onnx도 복사하세요. 출처와 라이선스는 MODEL-NOTICE.txt와 U2NET-LICENSE.txt를 참고하세요.
+
+## 표준 빌드
+
+Windows용 .NET 8 SDK가 있는 PC에서 이 폴더를 열고 다음 명령을 실행합니다.
+
+    dotnet build Winshot.csproj -c Release
+    dotnet publish Winshot.csproj -c Release -r win-x64 --self-contained false -o ./bin/release-x64
+
+기본 SDK 빌드는 .NET의 표준 실행 호스트를 사용합니다. WPF 편집기와 모든 기능은 C#으로 작성했습니다. Windows Forms는 트레이 아이콘, 화면 정보와 시스템 색상 선택 대화상자에 사용합니다. Windows OCR은 시스템 WinRT 인터페이스를 통해 호출합니다. C# 12 및 unsafe 컴파일은 운영체제의 공개 인터페이스 호출에 필요합니다. 추가 NuGet 라이브러리는 사용하지 않습니다.
+
+## 이번 패키지의 빌드 환경
+
+릴리스 패키지는 PowerShell 7의 Roslyn으로 C# 12 소스를 .NET 8.0.34용으로 컴파일했습니다. 이 경로에서는 기본 제공 .NET Framework 컴파일러로 만든 작은 실행 파일이 같은 폴더의 Winshot.dll을 설치된 64비트 dotnet으로 시작합니다. 앱 본체는 .NET 8 WPF입니다. SDK 빌드에는 이 보조 실행 파일이 필요하지 않습니다.
+
+    pwsh -NoProfile -File ./support/Build-Local.ps1
+
+이 경로는 C# 12를 지원하는 Microsoft.CodeAnalysis.CSharp이 포함된 PowerShell 7과 .NET 8 데스크톱 런타임, Windows의 .NET Framework 4.x가 필요합니다. 결과는 bin/Local에 생성됩니다.
+
+## 검증
+
+테스트 출력은 비어 있는 임시 폴더를 지정합니다. 테스트는 예시 이미지와 영상을 만들고 같은 이름의 이전 결과를 덮어씁니다. 일반 실행에서는 테스트가 수행되지 않습니다.
+
+    dotnet ./bin/Local/Winshot.dll --self-test "$env:TEMP\Winshot-Selftest"
+
+언어별 화면과 설정 호환성은 --languages-only로, 영문 및 일본어 스튜디오 미리보기는 --languages-only --studio-preview로 확인합니다. 임시 설정 파일을 사용합니다.
+
+시험용 환경 변수 WINSHOT_TEST_GGML에 로컬 다국어 GGML 모델 파일 경로를 넣으면 합성 음성으로 한국어 자동 자막을 검사합니다. 마지막 인수로 --window-check를 더하면 실제 테스트 창을 표시하고 해당 창 안의 단색 영역과 테스트 창 녹화, 모니터 영역, 핀 고정, 단축키 등록 여부를 점검합니다. 생성한 테스트 도형을 대상으로 로컬 임시 UDP 포트에서 송수신하고, 확대 전후 픽셀과 가림을 검사합니다. --zoom-only 또는 --privacy-only로 각각 별도 검사할 수 있습니다. --tracking-only는 지정된 가상 창을 녹화하고 로컬 영상 전송을 시험합니다. 마이크와 실제 PC 오디오는 입력받지 않습니다. 오디오 미리보기는 48kHz 무음 블록을 출력 장치로 보내 검사합니다. FFmpeg가 없으면 관련 검사를 생략합니다. BLOCKED는 시스템이 허용하지 않은 검사입니다. 녹화 기능은 PATH 또는 WinGet으로 설치한 FFmpeg 실행 파일을 사용합니다. QR 판독은 quirc 필터, 자체 테스트의 QR 생성은 qrencodesrc 필터가 필요합니다.
+
+선택 인수 --fixtures 뒤에 아래 공개 예시 이미지 두 장의 로컬 경로를 순서대로 추가하면 얼굴 위치와 원본 QR 판독을 더 검사합니다. 예시 이미지 파일은 ZIP에 포함하지 않았습니다.
+
+- https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/astronaut.png
+- https://github.com/sw33tLie/macshot/blob/v4.4.0/website/assets/scan-qr-code-from-screenshot-mac.png
+
+자동 검사는 외부 서비스로 문서를 보내지 않습니다. 사용자가 웹 번역을 선택하고 확인한 경우에만 기본 브라우저로 Google 번역을 엽니다. QR의 웹 주소는 확인 후에만 열립니다.
+
+## 구성
+
+| 파일 | 역할 |
+| --- | --- |
+| Program.cs, Preferences.cs | 시작 화면, 단축키, 트레이, 메모리 기록, 설정과 미리보기 |
+| Editor.cs, Gestures.cs, EditorActions.cs | 화면 선택, 도구막대, 편집과 핀, OCR 결과 |
+| CanvasModel.cs, Pixels.cs | 주석과 실행 취소, 화면 픽셀, 효과와 출력 |
+| TextReader.cs, ScanActions.cs | Windows OCR, 민감 정보 후보와 얼굴 위치 찾기, QR 판독 |
+| Adjustments.cs | 원본과 주석을 유지하는 이미지 보정과 프리셋 |
+| Scrolling.cs | 연속 프레임의 겹치는 부분을 찾아 연결 |
+| StudioAudio.cs, StudioPreview.cs | 첫 프레임 기준의 재생 시계와 Windows 소리 출력, 미리보기 합성 |
+| StudioRange.cs, StudioTracks.cs | 구간 지정, 저장, 클릭 위치 이동, 반복 재생과 선택 내보내기 |
+| LiveMosaic.cs, MosaicSettings.cs, LiveMaskChecks.cs | 실시간 검사, 스크롤 추적, 모자이크 합성과 수신 화면의 픽셀 검사 |
+| LiveZoom.cs, BroadcastPanel.cs, ZoomChecks.cs | 실시간 클릭 줌, 고정 가림 좌표 변환, OBS 전달과 수신 영상 검사 |
+| Identity.cs, IdentityChecks.cs | 한국 신분증 위치 보완과 저해상도·압축·일부 가림·좌표 검사 |
+| PrivacyFields.cs, LivePrivacy.cs, PrivacyChecks.cs | 항목별 감지, 방송 전 가림 선택과 한국어 OCR 검사 |
+| LiveControls.cs, LivePointer.cs, LiveChecks.cs | 방송 효과, 작은 투명 창과 합성 포인터 검증 |
+| Recording.cs, RecordingSession.cs, AudioTrack.cs, Camera.cs | FFmpeg 녹화, Windows 공유 오디오, 호환 캡처, DirectShow 웹캠 |
+| Segmentation.cs, CutoutPanel.cs | WinML 추론, 투명도 적용, 브러시 수정 |
+| ClipStudio.cs, StudioActions.cs, StudioPlayback.cs | 타임라인, 미리보기, 재생, 구간 편집 |
+| Timeline.cs | 프로젝트 저장과 불러오기, ASS와 SRT 자막, FFmpeg 필터 구성과 내보내기 |
+| PointerTrack.cs, PointerArt.cs | 녹화별 마우스 위치와 클릭 기록, 보간과 표시, 클릭 강조 효과 |
+| Scene.cs, SceneFrames.cs | 자동 줌 계획, 카메라 이동, 비디오와 배경을 프레임별로 합성 |
+| StudioInspector.cs, StudioZoom.cs, StudioPreview.cs | 속성 패널, 줌 구간 조정, 재생과 미리보기 |
+| StudioDesign.cs, StudioWindows.cs, StudioTracks.cs | WPF 화면과 Windows 작업 표시줄, 탐색기 연결, 자동 복구, 타임라인과 파형 |
+| StudioCaptions.cs, StudioLayers.cs, StudioDemo.cs | 시간 자막, 단축키 표시, 웹캠 레이어, 내장 여수 예제 |
+| Privacy.cs, SceneChecks.cs | 얼굴·문자 감지, 구간별 가림, 파일과 화면 검사 |
+| Languages.cs, Translations.cs, LanguageChecks.cs | Windows 표시 언어 선택, 5개 언어의 UI 문구, 메뉴 전환과 설정 호환 검사 |
+| UI.cs, Example.cs, Check.cs | 화면 구성, 내장 예제와 테스트 |
+
+## 참고한 프로젝트
+
+macshot v4.4.0의 UI와 작업 흐름을 참고해 작성한 별도의 Windows 구현입니다. 원본은 sw33tLie와 기여자들이 공개한 macshot이며 GPLv3를 사용합니다. 참고한 원본의 라이선스는 [macshot-LICENSE.txt](macshot-LICENSE.txt)에 있습니다. Winshot을 빌드할 때 macshot 소스는 필요하지 않습니다. 원본 앱의 로고와 배포용 인증 정보는 포함하지 않았습니다.
+
+- https://github.com/sw33tLie/macshot/tree/v4.4.0
+- https://github.com/sw33tLie/macshot/commit/6370d0d23da3f5f73bc8074624a424a7102fcfa6
+- https://github.com/sw33tLie/macshot/blob/v4.4.0/LICENSE
+- https://dotnet.microsoft.com/ko-kr/download/dotnet/8.0
+- https://obsproject.com/kb/media-sources
+- https://ffmpeg.org/ffmpeg-formats.html#tee
+- https://ffmpeg.org/ffmpeg-protocols.html#udp
+- https://ffmpeg.org/download.html
+- https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview
+- https://learn.microsoft.com/en-us/dotnet/api/system.windows.shell.taskbariteminfo
+- https://www.blackmagicdesign.com/products/davinciresolve/edit
+- https://screen.studio/
+
+화면 선택과 도구 순서는 UI/Toolbar 및 UI/Overlay, 키 배치는 Services/ToolShortcutManager, 번호 자동 증가와 그리기는 UI/Tools, 스크롤의 고정 영역 처리는 Capture/ScrollFrameMatcher와 ScrollStitcher, 녹화 구성은 Capture/RecordingConfiguration을 참고했습니다. 스튜디오의 줌과 포인터는 VideoInspectorView, VideoZoomSegment, VideoSceneGeometry, CursorMotion의 동작을 참고했습니다. Winshot은 Windows용 독자 형식으로 경로와 편집 정보를 저장합니다.
