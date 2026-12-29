@@ -1,19 +1,32 @@
 # Winshot 1.8.0
 
-**Windows용 화면 캡처 · 녹화 · 영상 편집기**
+**[Download for Windows x64 · 설치 파일](https://github.com/aidopro/Winshot/releases/download/v1.8.0/Winshot-Setup-1.8.0-win-x64.exe)**  ·  [Watch the 24-second demo](https://github.com/aidopro/Winshot/releases/download/v1.8.0/Winshot-1.8.0-Demo-EN.mp4)  ·  **[Join Discord · 커뮤니티](https://discord.gg/36QhcUer3P)**  ·  [Release notes](https://github.com/aidopro/Winshot/releases/tag/v1.8.0)
+
+Record a tutorial on Windows, zoom in on clicks, and mask detected phone numbers as you scroll. Fine-tune the timing and background in Winshot Studio or send the live view to OBS. The offline installer includes .NET 8 Desktop Runtime, FFmpeg and FFprobe.
 
 설명 영상을 녹화하면 클릭한 위치를 따라 화면이 확대됩니다. 녹화와 OBS 송출 중에는 스크롤하는 문서에서 인식한 번호만 모자이크할 수 있습니다. 녹화 후에는 스튜디오에서 줌 구간과 배경, 자막, 웹캠 위치를 조정합니다. 편집과 문자 인식은 PC에서 처리합니다.
-
-**[Windows x64 실행 패키지](https://github.com/aidopro/Winshot/releases/tag/v1.8.0)** · [실시간 모자이크 예시](Examples/Winshot-LiveMosaic-1.8.mp4) · [클릭 줌 예시](Examples/Winshot-LiveZoom-1.5.mp4) · [사용 안내](사용안내.txt) · [기능 비교](기능비교.md)
 
 ![Winshot Studio의 자동 줌 편집과 타임라인](docs/studio-zoom.png)
 
 ## 처음 실행하기
 
+1. **[Winshot-Setup-1.8.0-win-x64.exe](https://github.com/aidopro/Winshot/releases/download/v1.8.0/Winshot-Setup-1.8.0-win-x64.exe)** 한 개를 받습니다. 다운로드 용량은 약 242 MB이며 설치할 때는 730 MB 이상의 여유 공간이 필요합니다.
+2. **설치하기 → Winshot 실행**을 누릅니다. 이 설치판은 .NET 8 Desktop Runtime과 FFmpeg, FFprobe를 앱 폴더에 함께 설치합니다.
+3. 첫 화면의 **연습하기**에서 여수 일정표 예제로 자동 줌과 구간 편집을 시험해 보세요.
+
+설치판과 기존 ZIP의 앱 본체는 같은 1.8.0입니다. 코드 서명은 적용하지 않았습니다. [릴리스에서 SHA-256 확인하기](https://github.com/aidopro/Winshot/releases/tag/v1.8.0) · [Discord에서 질문하거나 버그 알리기](https://discord.gg/36QhcUer3P)
+
+<details>
+<summary>기존 경량 ZIP으로 시작하는 방법</summary>
+
 1. Windows 11 x64에 [.NET 8 Desktop Runtime x64](https://dotnet.microsoft.com/ko-kr/download/dotnet/8.0)를 설치합니다.
 2. 릴리스의 **Assets**에서 `Winshot-1.8.0-win-x64.zip`을 받아 압축을 모두 풀고 `Winshot.exe`를 실행합니다.
 3. 녹화와 영상 편집에는 [FFmpeg](https://ffmpeg.org/download.html)가 필요합니다. `ffmpeg.exe`와 `ffprobe.exe`가 있는 폴더를 PATH에 추가한 뒤 Winshot을 다시 시작합니다.
 4. 첫 화면에서 **연습하기**를 누르면 여수 일정표 예제로 줌과 구간 편집을 시험할 수 있습니다.
+
+</details>
+
+[실시간 모자이크 예시](Examples/Winshot-LiveMosaic-1.8.mp4) · [클릭 줌 예시](Examples/Winshot-LiveZoom-1.5.mp4) · [사용 안내](사용안내.txt) · [기능 비교](기능비교.md)
 
 > [!IMPORTANT]
 > 자동 모자이크는 인식하지 못한 정보를 놓칠 수 있습니다. 실제 방송 전에 예시 화면으로 시험 녹화하고 OBS에 원본 화면이 함께 노출되지 않는지 확인하세요.
@@ -158,7 +171,7 @@ MP4 녹화에서 **마우스 포인터**와 **포인터 분리 · 자동 줌**�
 - 민감한 정보에는 검은색 가림을 권장합니다. 프로젝트 파일과 원본은 보관용입니다. 외부에 공유할 때는 내보낸 파일에서 가림을 확인하세요.
 - 포인터·줌·프레임·모자이크는 미리보기와 내보내기에서 같은 합성기를 사용합니다. 편집 중에는 화면 크기와 PC 성능에 따라 해상도와 프레임 수가 달라집니다. 소리와 자막까지 확인하려면 결과 미리보기를 사용하세요.
 
-## 실행
+## 경량 ZIP 실행
 
 압축을 모두 풀고 최상위 폴더의 Winshot.exe를 실행합니다. 실행 파일, Winshot.dll, Winshot.runtimeconfig.json, Winshot.ico, u2netp.onnx를 함께 둡니다. Windows 11 x64와 Microsoft .NET 8 Desktop Runtime x64에서 시험했습니다. 첫 화면의 ‘연습하기’를 누르면 실제 화면을 캡처하지 않고 일정표 예제로 편집할 수 있습니다.
 
@@ -168,11 +181,11 @@ MP4 녹화에서 **마우스 포인터**와 **포인터 분리 · 자동 줌**�
 
 Windows SDK의 audioclient.h에 따라 IAudioClient.GetService 호출 위치를 바로잡았습니다. 화면 캡처 장치, 오디오 장치와 출력 파일 오류를 분리했습니다. 기본 경로는 gdigrab입니다. 호환 모드에서는 DPI를 인식하는 WPF 프로세스가 GDI 프레임을 FFmpeg의 표준 입력으로 보내고, 웹캠 사용 시 DirectShow 카메라의 최신 프레임을 합성합니다. 오디오 서비스 검사는 실제 녹음 시작 전에 종료됩니다.
 
-녹화와 영상 편집에는 같은 폴더의 ffmpeg.exe와 ffprobe.exe가 필요합니다. Gyan FFmpeg 9.0.1 full build에서 검사했습니다. FFmpeg 자체는 패키지에 포함하지 않았습니다. DirectShow, gdigrab, libx264, libass, AAC, GIF, quirc 지원과 필터 그래프 파일 인수를 사용합니다. 편집 프로젝트는 JSON으로 로컬 원본 경로와 설정을 저장합니다. 내보내기 중 임시 파일을 사용하며 원본 덮어쓰기를 차단합니다.
+녹화와 영상 편집에는 같은 폴더의 ffmpeg.exe와 ffprobe.exe가 필요합니다. Gyan FFmpeg 9.0.1 full build에서 검사했습니다. 설치판에는 영상 도구가 포함되어 있습니다. 경량 ZIP 사용 시에는 별도로 설치하세요. DirectShow, gdigrab, libx264, libass, AAC, GIF, quirc 지원과 필터 그래프 파일 인수를 사용합니다. 편집 프로젝트는 JSON으로 로컬 원본 경로와 설정을 저장합니다. 내보내기 중 임시 파일을 사용하며 원본 덮어쓰기를 차단합니다.
 
 ## AI 모델
 
-자막은 FFmpeg의 whisper 필터와 다국어 whisper.cpp GGML 모델을 선택적으로 사용합니다. 오디오가 있는 원본에서 한국어, 자동 감지, 영어, 일본어 중 언어를 고르세요. GGML 모델은 배포 ZIP에 포함하지 않았습니다. 처음 사용할 때 모델을 선택하거나 실행 파일 옆 Models 폴더에 ggml-*.bin을 넣습니다. 기존 파일을 활용할 때는 Models\whisper.path.txt에 전체 경로를 한 줄로 적을 수 있습니다. 임시 모델 사본은 한글이 들어간 경로를 지원하기 위해 사용한 뒤 삭제합니다. 자막 모델이 없어도 직접 자막을 입력하거나 SRT를 가져올 수 있습니다.
+자막은 FFmpeg의 whisper 필터와 다국어 whisper.cpp GGML 모델을 선택적으로 사용합니다. 오디오가 있는 원본에서 한국어, 자동 감지, 영어, 일본어 중 언어를 고르세요. 설치판과 경량 ZIP 모두 GGML 모델은 별도로 준비해야 합니다. 처음 사용할 때 모델을 선택하거나 실행 파일 옆 Models 폴더에 ggml-*.bin을 넣습니다. 기존 파일을 활용할 때는 Models\whisper.path.txt에 전체 경로를 한 줄로 적을 수 있습니다. 임시 모델 사본은 한글이 들어간 경로를 지원하기 위해 사용한 뒤 삭제합니다. 자막 모델이 없어도 직접 자막을 입력하거나 SRT를 가져올 수 있습니다.
 
 Windows.AI.MachineLearning의 로컬 세션이 U²-Net 경량 모델을 실행합니다. 입력은 320 × 320 RGB, 출력은 전경 확률 지도입니다. 편집기는 전체 해상도에서 알파를 적용하고 별도 브러시로 수정합니다. 모델 파일은 소스 폴더 또는 그 상위 폴더에서 읽습니다. 패키지에서 따로 프로젝트를 복사할 때 u2netp.onnx도 복사하세요. 출처와 라이선스는 MODEL-NOTICE.txt와 U2NET-LICENSE.txt를 참고하세요.
 
@@ -185,7 +198,7 @@ Windows용 .NET 8 SDK가 있는 PC에서 이 폴더를 열고 다음 명령을 �
 
 기본 SDK 빌드는 .NET의 표준 실행 호스트를 사용합니다. WPF 편집기와 모든 기능은 C#으로 작성했습니다. Windows Forms는 트레이 아이콘, 화면 정보와 시스템 색상 선택 대화상자에 사용합니다. Windows OCR은 시스템 WinRT 인터페이스를 통해 호출합니다. C# 12 및 unsafe 컴파일은 운영체제의 공개 인터페이스 호출에 필요합니다. 추가 NuGet 라이브러리는 사용하지 않습니다.
 
-## 이번 패키지의 빌드 환경
+## 원본 1.8.0 ZIP의 빌드 환경
 
 릴리스 패키지는 PowerShell 7의 Roslyn으로 C# 12 소스를 .NET 8.0.34용으로 컴파일했습니다. 이 경로에서는 기본 제공 .NET Framework 컴파일러로 만든 작은 실행 파일이 같은 폴더의 Winshot.dll을 설치된 64비트 dotnet으로 시작합니다. 앱 본체는 .NET 8 WPF입니다. SDK 빌드에는 이 보조 실행 파일이 필요하지 않습니다.
 
